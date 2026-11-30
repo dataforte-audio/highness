@@ -1,0 +1,21 @@
+<div class="mod-pedal hi-pedal">
+    <div mod-role="drag-handle" class="mod-drag-handle"></div>
+    <div class="hi-knob hi-level" mod-role="input-control-port" mod-port-symbol="level" mod-widget="film"></div>
+    <div class="hi-knob hi-guitar" mod-role="input-control-port" mod-port-symbol="guitar" mod-widget="film"></div>
+    <div class="hi-led mod-light" mod-role="bypass-light"></div>
+    <div class="hi-bypass" mod-role="bypass"></div>
+    <div class="mod-pedal-input">
+        {{#effect.ports.audio.input}}
+        <div class="mod-input mod-input-disconnected" title="{{name}}" mod-role="input-audio-port" mod-port-symbol="{{symbol}}">
+            <div class="mod-pedal-input-image"></div>
+        </div>
+        {{/effect.ports.audio.input}}
+    </div>
+    <div class="mod-pedal-output">
+        {{#effect.ports.audio.output}}
+        <div class="mod-output mod-output-disconnected" title="{{name}}" mod-role="output-audio-port" mod-port-symbol="{{symbol}}">
+            <div class="mod-pedal-output-image"></div>
+        </div>
+        {{/effect.ports.audio.output}}
+    </div>
+</div>

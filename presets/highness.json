@@ -1,0 +1,44 @@
+{
+  "$comment": "Source of truth for the Highness presets. Edit this file and run 'make presets' to regenerate plugins/Highness/Presets.hpp (DPF programs, exported to LV2 presets.ttl/manifest.ttl and to VST3/CLAP). The parameter order below must match the Parameters enum in DistrhoPluginInfo.h (level, guitar); program 0 must equal 'defaults'.",
+  "parameters": ["level", "guitar"],
+  "ranges": {
+    "level":  [0.0, 2.0],
+    "guitar": [0.0, 20000.0]
+  },
+  "defaults": {
+    "level": 1.0,
+    "guitar": 10000.0
+  },
+  "presets": [
+    {
+      "name": "Natural (default)",
+      "values": { "level": 1.0, "guitar": 10000.0 },
+      "source": "KAT's note that a Red Special with two Tri-Sonics in series is roughly 14-15 kOhm; 10 kOhm is a typical two-pickup guitar. LEVEL at unity is the pedal's own output."
+    },
+    {
+      "name": "KAT reference (600 Ohm)",
+      "values": { "level": 1.0, "guitar": 600.0 },
+      "source": "The measurement condition of KAT's published response curves (16.5 mVrms source, Z 600 Ohm): ~33 dB peak boost."
+    },
+    {
+      "name": "Two Tri-Sonics in series",
+      "values": { "level": 1.0, "guitar": 14000.0 },
+      "source": "Knight Audio Technologies: two Burns Tri-Sonics in series present ~14-15 kOhm to the booster."
+    },
+    {
+      "name": "Single coil",
+      "values": { "level": 1.0, "guitar": 6000.0 },
+      "source": "Typical single-coil source impedance (house setting)."
+    },
+    {
+      "name": "After a buffer",
+      "values": { "level": 1.0, "guitar": 50.0 },
+      "source": "A buffered (low-impedance) input: the pedal's input highpass moves down (house setting; the real pedal must sit first in line)."
+    },
+    {
+      "name": "Level match -6 dB",
+      "values": { "level": 0.5, "guitar": 10000.0 },
+      "source": "Output trim for amps or interfaces that clip on the pedal's full 33 dB (house setting)."
+    }
+  ]
+}
