@@ -1,4 +1,4 @@
-// generated from file 'highness.dsp' by dsp2cc:
+// generated from file 'src/highness.dsp' by dsp2cc:
 // Code generated with Faust 2.85.9 (https://faust.grame.fr)
 
 
