@@ -144,8 +144,8 @@ house settings for the two additions; their sources are recorded in
 | Preset | LEVEL | GUITAR | Why |
 |---|---|---|---|
 | Natural (default) | 1.0 | 10 kΩ | a typical two-pickup guitar, pedal output at unity |
-| KAT reference (600 Ω) | 1.0 | 600 Ω | KAT's published measurement condition (~33 dB peak) |
-| Two Tri-Sonics in series | 1.0 | 14 kΩ | KAT: two Burns Tri-Sonics in series ≈ 14–15 kΩ |
+| Published measurement (600 Ω) | 1.0 | 600 Ω | KAT's published measurement condition (~33 dB peak) |
+| Two pickups in series | 1.0 | 14 kΩ | KAT: two Burns Tri-Sonics (the Red Special's pickups) in series ≈ 14–15 kΩ |
 | Single coil | 1.0 | 6 kΩ | a typical single-coil source impedance |
 | After a buffer | 1.0 | 50 Ω | the pedal after a buffered pedal/interface |
 | Level match −6 dB | 0.5 | 10 kΩ | for amps or interfaces that clip on the full boost |

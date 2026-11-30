@@ -26,8 +26,8 @@ constexpr Entry kDefaults = { "Default", { 1.0f, 10000.0f } };
 
 constexpr Entry kEntries[] = {
     { "Natural (default)", { 1.0f, 10000.0f } },
-    { "KAT reference (600 Ohm)", { 1.0f, 600.0f } },
-    { "Two Tri-Sonics in series", { 1.0f, 14000.0f } },
+    { "Published measurement (600 Ohm)", { 1.0f, 600.0f } },
+    { "Two pickups in series", { 1.0f, 14000.0f } },
     { "Single coil", { 1.0f, 6000.0f } },
     { "After a buffer", { 1.0f, 50.0f } },
     { "Level match -6 dB", { 0.5f, 10000.0f } },
