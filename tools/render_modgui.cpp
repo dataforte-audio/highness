@@ -153,14 +153,22 @@ static bool write_modgui_text(const std::string& dir)
     css += ".hi-pedal { position: relative; width: " + px(W) + "; height: " + px(H) +
            "; background-image: url(/resources/pedal.png{{{ns}}}); background-size: " +
            px(W) + " " + px(H) + "; background-repeat: no-repeat; }\n";
-    css += ".hi-pedal .hi-knob, .hi-pedal .hi-led, .hi-pedal .hi-bypass { position: absolute; }\n";
+    // z-index: mod-ui lays an invisible .mod-drag-handle over the whole pedal
+    // with z-index 20 (html/css/pedals.css), so a control without a z-index
+    // never receives clicks or wheel events - only the footswitch, which mod-ui
+    // gives z-index 20 and a later place in the DOM. 30 puts ours above it.
+    css += ".hi-pedal .hi-knob, .hi-pedal .hi-led, .hi-pedal .hi-bypass { position: absolute; cursor: pointer; z-index: 30; }\n";
     css += ".hi-pedal .hi-level { " + place(KXL, KY, KNOB_BOX) + " " +
            film("knob.png", KNOB_FRAMES, KNOB_BOX) + " }\n";
     css += ".hi-pedal .hi-guitar { " + place(KXR, KY, KNOB_BOX) + " " +
            film("knob.png", KNOB_FRAMES, KNOB_BOX) + " }\n";
-    css += ".hi-pedal .hi-led { " + place(LED_X, LED_Y, LED_BOX) + " " +
-           film("led.png", 2, LED_BOX) + " }\n";
-    css += ".hi-pedal .hi-led.on { background-position: -" + px(LED_BOX) + " 0px; }\n";
+    css += ".mod-pedal.hi-pedal .hi-led { " + place(LED_X, LED_Y, LED_BOX) + " " +
+           film("led.png", 2, LED_BOX) + " background-position: 0px 0px; }\n";
+    // the bypass light: mod-ui styles every .mod-light.on/.off with its own
+    // 32x32 red-light images (.mod-pedal .mod-light.on/.off in pedals.css),
+    // which would replace our 2-frame strip and stretch/crop it. Out-specify it.
+    css += ".mod-pedal.hi-pedal .hi-led.off { background-position: 0px 0px; }\n";
+    css += ".mod-pedal.hi-pedal .hi-led.on { background-position: -" + px(LED_BOX) + " 0px; }\n";
     css += ".hi-pedal .hi-bypass { " + place(TOG_X, TOG_Y, 40.0) +
            " border-radius: 50%; cursor: pointer; }\n";
     css += ".hi-pedal .mod-pedal-input, .hi-pedal .mod-pedal-output { top: " + px(222.5) + "; }\n";
