@@ -6,6 +6,8 @@
 # Targets:
 #   make               build all formats into bin/
 #   make NOUI=true     DSP only (build hosts without cairo/X11)
+#   make FORMATS=vst3  only the listed formats, colon-separated (used by the
+#                      CI releases: FORMATS=lv2_sep:vst3:clap / vst3 / au)
 #   make install       install the LV2 bundle into $(INSTALL_DIR)
 #   make install-all   also VST3, CLAP and the JACK app
 #   make test          LV2 C-API test harness (DSP behaviour)
@@ -31,6 +33,17 @@ VST3_DIR    ?= $(PREFIX)/lib/vst3
 CLAP_DIR    ?= $(PREFIX)/lib/clap
 BIN_DIR     ?= $(PREFIX)/bin
 
+# Formats built into bin/ (passed to the plugin makefile). The default
+# builds everything locally; the release workflow overrides it per
+# platform with a colon-separated list, so the value needs no shell
+# quoting: FORMATS=lv2_sep:vst3:clap (Linux), FORMATS=vst3 (Windows),
+# FORMATS=au (macOS).
+TARGETS ?= lv2_sep vst3 clap jack
+ifneq ($(FORMATS),)
+TARGETS := $(subst :, ,$(FORMATS))
+endif
+WITH_LV2 := $(if $(filter lv2 lv2_sep,$(TARGETS)),true,false)
+
 # Path to the guitarix dsp2cc tool (used by 'make dsp' only; the
 # checked-in generated C++ builds without it).
 DSP2CC  ?= /home/tst/Fun/guitarix/trunk/tools/dsp2cc
@@ -52,8 +65,9 @@ $(TTL_GEN): dpf/Makefile.plugins.mk
 	$(MAKE) -C dpf/utils/lv2-ttl-generator
 
 plugin: dpf/Makefile.plugins.mk
-	$(MAKE) -C plugins/Highness NOUI=$(NOUI)
+	$(MAKE) -C plugins/Highness NOUI=$(NOUI) TARGETS="$(TARGETS)"
 
+ifeq ($(WITH_LV2),true)
 # generate the LV2 TTL (incl. presets.ttl from the plugin programs) and
 # add the static modgui
 ttl: plugin $(TTL_GEN)
@@ -67,6 +81,10 @@ ttl: plugin $(TTL_GEN)
 	rm -rf $(BUNDLE)/modgui
 	cp -r modgui $(BUNDLE)/modgui
 	mv $(BUNDLE)/modgui/modgui.ttl $(BUNDLE)/modgui.ttl
+else
+ttl: plugin
+	@echo "TARGETS=$(TARGETS): no LV2 bundle, skipping the TTL/modgui step"
+endif
 
 dsp:
 	python3 $(DSP2CC) --init-type=plugin-lv2 -double -o $(CC_GEN) $(DSP)
