@@ -61,6 +61,18 @@ document.querySelectorAll('[mod-widget=film]').forEach(el => {
   el.style.backgroundPosition = (-rot * size) + 'px 0px';
 });
 document.querySelectorAll('[mod-role=bypass-light]').forEach(el => el.classList.add(led));
+// mod-ui puts an invisible drag handle over the whole pedal; a control without
+// a z-index above it never receives clicks (html/css/pedals.css)
+const host = document.createElement('style');
+host.textContent = '.mod-pedal .mod-drag-handle { position: absolute; inset: 0; z-index: 20; }';
+document.head.appendChild(host);
+const stuck = [];
+document.querySelectorAll('[mod-role=input-control-port]').forEach(el => {
+  const r = el.getBoundingClientRect();
+  const hit = document.elementFromPoint(r.left + r.width/2, r.top + r.height/2);
+  if (!hit || !(hit === el || el.contains(hit))) stuck.push(el.getAttribute('mod-port-symbol'));
+});
+document.body.insertAdjacentHTML('beforeend', '<div id="stuck">' + stuck.join(',') + '</div>');
 </script>""" % (repr(values).replace("'", '"'), '"%s"' % led)
 
     page = os.path.abspath(os.path.join(mg, "_check.html"))
@@ -73,8 +85,21 @@ document.querySelectorAll('[mod-role=bypass-light]').forEach(el => el.classList.
                         "--hide-scrollbars", "--force-device-scale-factor=1",
                         "--window-size=%d,%d" % (w, h), "--screenshot=" + shot,
                         "file://" + page], check=True, capture_output=True, timeout=60)
+        # the same page again, now asking which controls would receive a click
+        dom = subprocess.run(["google-chrome", "--headless", "--disable-gpu", "--no-sandbox",
+                              "--hide-scrollbars", "--force-device-scale-factor=1",
+                              # a viewport of at least the pedal size, or elementFromPoint
+                              # returns nothing for the controls near the bottom
+                              "--window-size=1600,1600", "--virtual-time-budget=2000",
+                              "--dump-dom", "file://" + page],
+                             capture_output=True, text=True, timeout=60).stdout
     finally:
         os.remove(page)
+
+    # the script source above also contains this markup, so take the last match
+    # (the node the script appended at the end of the body)
+    m2 = re.findall(r'<div id="stuck">(.*?)</div>', dom, re.S)
+    stuck = [s for s in (m2[-1] if m2 else "?").split(",") if s]
 
     got = Image.open(shot).convert("RGB")
     ref = Image.open(refpath).convert("RGBA").resize((w, h), Image.LANCZOS)
@@ -108,6 +133,11 @@ document.querySelectorAll('[mod-role=bypass-light]').forEach(el => el.classList.
     if region_fail:
         print("  mismatching controls: " + ", ".join(region_fail))
     ok = mean < 3.0 and not region_fail
+    if stuck:
+        print("FAIL: controls unreachable with mod-ui's drag handle over the pedal: "
+              + ", ".join(stuck))
+        return 1
+    print("controls: every input-control-port receives its own clicks")
     print("%s: modgui renders like the cairo artwork" % ("PASS" if ok else "FAIL"))
     return 0 if ok else 1
 
