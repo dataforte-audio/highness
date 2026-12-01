@@ -67,7 +67,7 @@ protected:
     const char* getMaker() const override { return "Dataforte"; }
     const char* getHomePage() const override { return "https://github.com/dataforte-audio/highness"; }
     const char* getLicense() const override { return "GPL-2.0-or-later"; }
-    uint32_t getVersion() const override { return d_version(1, 0, 0); }
+    uint32_t getVersion() const override { return d_version(0, 9, 0); }
     int64_t getUniqueId() const override { return d_cconst('D', 'H', 'i', 'g'); }
 
     void initAudioPort(const bool input, const uint32_t index, AudioPort& port) override
