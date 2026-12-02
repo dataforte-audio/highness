@@ -1,0 +1,50 @@
+[
+  {
+    "name": "Natural (default)",
+    "values": {
+      "level": 1,
+      "guitar": 10000
+    },
+    "source": "KAT's note that a Red Special with two Tri-Sonics in series is roughly 14-15 kOhm; 10 kOhm is a typical two-pickup guitar. LEVEL at unity is the pedal's own output."
+  },
+  {
+    "name": "Published measurement (600 Ohm)",
+    "values": {
+      "level": 1,
+      "guitar": 600
+    },
+    "source": "The measurement condition of KAT's published response curves (16.5 mVrms source, Z 600 Ohm): ~33 dB peak boost."
+  },
+  {
+    "name": "Two pickups in series",
+    "values": {
+      "level": 1,
+      "guitar": 14000
+    },
+    "source": "Knight Audio Technologies: two Burns Tri-Sonics in series present ~14-15 kOhm to the booster."
+  },
+  {
+    "name": "Single coil",
+    "values": {
+      "level": 1,
+      "guitar": 6000
+    },
+    "source": "Typical single-coil source impedance (house setting)."
+  },
+  {
+    "name": "After a buffer",
+    "values": {
+      "level": 1,
+      "guitar": 50
+    },
+    "source": "A buffered (low-impedance) input: the pedal's input highpass moves down (house setting; the real pedal must sit first in line)."
+  },
+  {
+    "name": "Level match -6 dB",
+    "values": {
+      "level": 0.5,
+      "guitar": 10000
+    },
+    "source": "Output trim for amps or interfaces that clip on the pedal's full 33 dB (house setting)."
+  }
+]

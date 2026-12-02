@@ -1,0 +1,46 @@
+{
+  "$schema": "https://raw.githubusercontent.com/dataforte-audio/site-spec/v1/plugin.schema.json",
+  "schema_version": 1,
+  "id": "highness",
+  "name": "Highness",
+  "tagline": "A BC239 treble booster, solved as a circuit per sample",
+  "categories": [
+    "boost"
+  ],
+  "tags": [
+    "treble-booster",
+    "brian-may",
+    "bc239"
+  ],
+  "features": [
+    "Ebers-Moll transistor with all five capacitors as trapezoidal companions",
+    "25.9 dB at 1 kHz into 1 MΩ, 29.3 dB at 3.4 kHz",
+    "GUITAR sets the source impedance the booster actually reacts to",
+    "No tone control: the frequency response is the circuit's"
+  ],
+  "based_on": {
+    "circuit": "TB Plush treble booster",
+    "year": 2018,
+    "maker": "Knight Audio Technologies",
+    "note": "The 1980s-era Brian May booster, built from KAT's kit manual and a trace of a real unit."
+  },
+  "status": "stable",
+  "hero": "images/hero.png",
+  "hero_alt": "Highness at its default settings",
+  "gallery": [],
+  "demos": [],
+  "presets_file": "presets.json",
+  "attribution": [
+    {
+      "name": "DPF",
+      "license": "GPL-2.0-or-later",
+      "url": "https://github.com/DISTRHO/DPF"
+    },
+    {
+      "name": "Faust",
+      "license": "GPL-2.0-or-later",
+      "url": "https://faust.grame.fr"
+    }
+  ],
+  "links": {}
+}
