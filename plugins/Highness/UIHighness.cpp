@@ -16,6 +16,7 @@
 
 #include "DistrhoUI.hpp"
 #include "Artwork.hpp"
+#include "Presets.hpp"
 
 #include <algorithm>
 #include <cmath>
@@ -51,6 +52,18 @@ protected:
             fState.value[index] = value;
             repaint();
         }
+    }
+
+    // LV2 UI programs extension (and the equivalent VST3/CLAP callbacks):
+    // the host has already loaded the program on the plugin side, so mirror
+    // the values in the face without writing them back.
+    void programLoaded(const uint32_t index) override
+    {
+        if (index >= preset_data::kCount)
+            return;
+        for (uint32_t i = 0; i < static_cast<uint32_t>(hi_art::P_COUNT); ++i)
+            fState.value[i] = preset_data::kEntries[index].value[i];
+        repaint();
     }
 
     // ---- drawing ---------------------------------------------------
