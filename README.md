@@ -153,10 +153,12 @@ house settings for the two additions; their sources are recorded in
 ## GUI
 
 The desktop UI and the modgui are drawn from the same header
-(`plugins/Highness/Artwork.hpp`, cairo): a powder-coated folded-steel box
-with rounded corners, four case screws, cream silkscreen, a black bakelite
-knob pair and the pedal's on/off toggle (used here as bypass). The maker
-line "dataforte" is baked from the Bitcount Grid Double font
+(`plugins/Highness/Artwork.hpp`, cairo). The face is **The Crowned Peak**, a
+full-bleed night scene: an aurora over a dark massif, a golden crown on the
+summit, and a snowfield below with two granite erratics carrying the LEVEL
+and GUITAR knobs; the on/off toggle (used here as bypass) sits on a flat
+stone, and the CHECK lamp is the crown's centre jewel. The maker line
+"dataforte" is baked from the Bitcount Grid Double font
 (`tools/gen_brand.py`), so the UI and the modgui match on machines without
 the font. All names, colours and marks are ours; no KAT logo or trade dress
 is reproduced.
